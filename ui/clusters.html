@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snooooze Clusters</title>
+<link rel="stylesheet" href="/ui/common.css">
+<link rel="icon" href="/ui/favicon.png">
+<link rel="apple-touch-icon" href="/ui/apple-touch-icon.png">
+<style>
+  body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  .layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+  .stage { position: relative; min-width: 0; min-height: 0; background: var(--surface); }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas.dragging { cursor: grabbing; }
+  canvas.over-node { cursor: pointer; }
+  .zoom { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .zoom .btn { width: 34px; height: 34px; padding: 0; }
+  .tip { position: absolute; pointer-events: none; max-width: 320px; padding: 8px 10px; border-radius: 8px;
+         background: var(--tile); border: 1px solid var(--border); box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+         font-size: 13px; line-height: 1.35; }
+  .tip[hidden] { display: none; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip small { color: var(--muted); }
+  .empty-stage { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+
+  aside { border-left: 1px solid var(--border); background: var(--bg); overflow-y: auto; padding: 14px 16px; }
+  aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 8px; }
+  .legend { list-style: none; margin: 0 0 18px; padding: 0; }
+  .legend li { display: flex; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  .legend li:hover, .legend li.active { background: var(--hover); }
+  .legend li.dim { opacity: 0.45; }
+  .swatch { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+  .legend .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .legend small { color: var(--muted); }
+  .more { color: var(--muted); font-size: 13px; padding: 4px 6px; }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 10px; margin: -10px 0 18px; font-size: 13px; color: var(--muted); }
+  .pager[hidden] { display: none; }
+  .pager .btn { padding: 0 10px; }
+  .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: var(--border); }
+  .card h3 { font-size: 16px; line-height: 1.3; margin: 0 0 4px; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; }
+  .card .meta { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .card p { margin: 0 0 12px; font-size: 14px; overflow-wrap: anywhere; }
+  .related { list-style: none; margin: 0; padding: 0; }
+  .related li { display: flex; gap: 8px; align-items: baseline; padding: 5px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .related li:hover { background: var(--hover); }
+  .related li small { color: var(--muted); white-space: nowrap; }
+  .hint { color: var(--muted); font-size: 13px; }
+  /* The count takes only the room left in the header's line (basis 0), wrapping to at most 2 lines
+     (whole in its tooltip), so it never pushes the menus onto a line of their own. */
+  #stat { flex: 1 1 0; min-width: 0; line-height: 1.25; overflow: hidden;
+          display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+
+  @media (max-width: 800px) {
+    body { height: auto; overflow: auto; }
+    .layout { grid-template-columns: 1fr; }
+    .stage { height: 65vh; }
+    aside { border-left: 0; border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="filters" id="filters">
+    <span class="search-field">
+      <svg class="search-glass" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div id="search" class="search-box" contenteditable="true" role="searchbox" aria-multiline="false" spellcheck="false" data-placeholder="Filter stories" aria-label="Filter stories"></div>
+      <button class="search-clear" id="search-clear" type="button" title="Clear search" aria-label="Clear search">×</button>
+    </span>
+    <button class="btn filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="filter-panel" id="filter-panel">
+      <div class="field unlabeled mood-field"><div id="mood"></div></div>
+      <div class="field">
+        <label class="field-label" for="limit">Stories</label>
+        <select id="limit">
+    <option value="shown" selected>Shown stories</option>
+    <option value="200">Latest 200</option>
+    <option value="400">Latest 400</option>
+    <option value="800">Latest 800</option>
+    <option value="4h">Last 4 hours</option>
+    <option value="today">Today</option>
+    <option value="7d">Last 7 days</option>
+    <option value="15d">Last 15 days</option>
+    <option value="30d">Last 30 days</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="minsize">Show</label>
+        <select id="minsize">
+          <option value="2">Clusters of 2+</option>
+          <option value="3" selected>Clusters of 3+</option>
+          <option value="5">Clusters of 5+</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <span id="stat" class="stat"></span>
+</header>
+<div class="layout">
+  <div class="stage" id="stage">
+    <canvas id="canvas" aria-label="Story cluster graph"></canvas>
+    <div class="tip" id="tip" hidden></div>
+    <div class="zoom">
+      <button class="btn" id="zin" title="Zoom in">+</button>
+      <button class="btn" id="zout" title="Zoom out">−</button>
+      <button class="btn" id="zfit" title="Fit">⤢</button>
+    </div>
+  </div>
+  <aside>
+    <h2>Clusters</h2>
+    <ul class="legend" id="legend"></ul>
+    <div class="pager" id="pager" hidden>
+      <button class="btn" id="prev" type="button" aria-label="Previous page">&lt;</button>
+      <span id="page"></span>
+      <button class="btn" id="next" type="button" aria-label="Next page">&gt;</button>
+    </div>
+    <h2 id="detail-h">Story</h2>
+    <div id="detail"><p class="hint">Click a story to see it and its closest matches. ⌘/Ctrl-click a story to open its cluster's stories in a new tab. Drag to pan, scroll to zoom, click a cluster to focus it.</p></div>
+  </aside>
+</div>
+<script type="module" src="/ui/dist/clusters.js"></script>
+</body>
+</html>

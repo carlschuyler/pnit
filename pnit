@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Launch PNIT. Safe to symlink onto PATH. Uses uv when it's installed (with the Postgres driver);
+# otherwise this repo's .venv if there is one, else plain python3 (3.9+). pnit itself needs only
+# the standard library; Postgres (PNIT_APP_DATABASE_URL, PNIT_FETCH_DATABASE_URL, postgresql:// in sync) needs psycopg installed
+# for that Python: python3 -m venv .venv && .venv/bin/pip install 'psycopg[binary]>=3.1'.
+set -euo pipefail
+
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+
+# `enrich` is the enricher, a project of its own (enricher/, with spaCy), so the web app needs
+# none of it: uv runs it in its own environment, else enricher/.venv. `pipeline` (fetch, enrich and
+# copy for good) runs there too: it enriches.
+if [ "${1:-}" = enrich ] || [ "${1:-}" = pipeline ]; then
+    module=enricher
+    [ "$1" = pipeline ] && module=enricher.pipeline
+    shift
+    extras=(--extra postgres)
+    # An NVIDIA GPU (nvidia-smi works; under WSL it's in /usr/lib/wsl/lib): the gliner extra, for GLiNER on it.
+    if { command -v nvidia-smi || [ -x /usr/lib/wsl/lib/nvidia-smi ]; } >/dev/null 2>&1 &&
+        PATH="$PATH:/usr/lib/wsl/lib" nvidia-smi -L >/dev/null 2>&1; then
+        extras+=(--extra gliner)
+    fi
+    if command -v uv >/dev/null 2>&1; then
+        exec uv run --quiet "${extras[@]}" --project "$here/enricher" python -m "$module" "$@"
+    fi
+    if [ -x "$here/enricher/.venv/bin/python" ]; then
+        exec "$here/enricher/.venv/bin/python" -m "$module" "$@"
+    fi
+    echo "pnit enrich: needs uv (https://docs.astral.sh/uv/), or enricher/.venv:" >&2
+    echo "  python3 -m venv enricher/.venv && enricher/.venv/bin/pip install -e 'enricher[postgres]'" >&2
+    exit 1
+fi
+
+# `translate` is the translator, likewise a project of its own (translator/, with Argos Translate).
+if [ "${1:-}" = translate ]; then
+    shift
+    extras=(--extra postgres)
+    # An NVIDIA GPU (nvidia-smi works; under WSL it's in /usr/lib/wsl/lib): the gpu extra, so it translates on it.
+    if { command -v nvidia-smi || [ -x /usr/lib/wsl/lib/nvidia-smi ]; } >/dev/null 2>&1 &&
+        PATH="$PATH:/usr/lib/wsl/lib" nvidia-smi -L >/dev/null 2>&1; then
+        extras+=(--extra gpu)
+    fi
+    if command -v uv >/dev/null 2>&1; then
+        exec uv run --quiet "${extras[@]}" --project "$here/translator" python -m translator "$@"
+    fi
+    if [ -x "$here/translator/.venv/bin/python" ]; then
+        exec "$here/translator/.venv/bin/python" -m translator "$@"
+    fi
+    echo "pnit translate: needs uv (https://docs.astral.sh/uv/), or translator/.venv:" >&2
+    echo "  python3 -m venv translator/.venv && translator/.venv/bin/pip install -e 'translator[postgres]'" >&2
+    exit 1
+fi
+
+if command -v uv >/dev/null 2>&1; then
+    exec uv run --quiet --extra postgres --project "$here" pnit "$@"
+fi
+
+if [ -x "$here/.venv/bin/python" ]; then
+    exec "$here/.venv/bin/python" "$here/pnit.py" "$@"
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "pnit: needs uv (https://docs.astral.sh/uv/) or python3 (3.9 or later)" >&2
+    exit 1
+fi
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))'; then
+    echo "pnit: python3 is $(python3 -V 2>&1 | cut -d' ' -f2); needs 3.9 or later, or uv" >&2
+    exit 1
+fi
+exec python3 "$here/pnit.py" "$@"

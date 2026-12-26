@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snooooze Entities</title>
+<link rel="stylesheet" href="/ui/common.css">
+<link rel="icon" href="/ui/favicon.png">
+<link rel="apple-touch-icon" href="/ui/apple-touch-icon.png">
+<style>
+  .view-switch { margin: 4px 0 8px; display: inline-flex; }
+  .view-switch button { padding: 3px 12px; border: 0; border-radius: 6px; background: none; color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; }
+  .view-switch button:hover { background: var(--hover); }
+  .view-switch button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  main.prefs.centered.wide { max-width: 1280px; }
+  .coverage { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; align-items: start; }
+  @media (max-width: 860px) { .coverage { grid-template-columns: 1fr; } }
+  .coverage-wrap { position: relative; }
+  #coverage { display: block; width: 100%; height: 560px; background: var(--surface); border: 1px solid var(--border);
+              border-radius: 8px; cursor: crosshair; touch-action: none; }
+  .rel-add { position: absolute; top: 10px; right: 10px; }
+  .entity-table .pick { width: 1.5em; padding-right: 0; }
+  #list-tools .btn { white-space: nowrap; }
+  #relationships { display: block; width: 100%; height: 720px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  #distribution { display: block; width: 100%; height: 620px; background: var(--surface); border: 1px solid var(--border);
+                  border-radius: 8px; cursor: crosshair; touch-action: none; }
+  .dist-tools { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 0 0 8px; }
+  .dist-legend { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  .dist-legend .swatch { display: inline-block; width: 22px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--series-1); border-radius: 1px; }
+  .dist-legend .shown { height: 0; background: none; border-top: 3px dashed var(--series-2); }
+  .dist-legend .idf { background: var(--series-3); }
+  .dist-tools label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; cursor: pointer; }
+  .dist-tools label input { margin: 0; }
+  .tip { position: absolute; pointer-events: none; max-width: 320px; padding: 8px 10px; border-radius: 8px;
+         background: var(--tile); border: 1px solid var(--border); box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+         font-size: 13px; line-height: 1.35; }
+  .tip[hidden] { display: none; }
+  .tip b { display: block; margin-bottom: 2px; }
+  .tip small { color: var(--muted); }
+  .cov-side { display: flex; flex-direction: column; gap: 6px; height: 560px; min-height: 0; }
+  .cov-side .tools { display: flex; gap: 6px; }
+  .cov-side input[type="search"] { flex: 1; min-width: 0; }
+  #cov-list { flex: 1; min-height: 0; overflow-y: auto; margin: 0; border: 1px solid var(--border); border-radius: 8px; padding: 4px; }
+  #cov-list li.unseen > a:first-child { color: var(--series-2); }
+  #cov-list li.lit { background: var(--hover); }
+  #cov-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+  #cov-head button { border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; padding: 0; }
+  .count-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+  .count-row .view-count { margin: 0; }
+  #list-tools { align-items: center; margin: 0 0 0 auto; }
+  #list-tools[hidden] { display: none; }
+  .entity-table .group-row th { padding-top: 10px; }
+  .entity-table .group-row button { all: unset; cursor: pointer; display: inline-flex; align-items: center; font-weight: 600; color: var(--text); }
+  .entity-table .grouped td:first-child { padding-left: 28px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="filters" id="filters">
+    <span class="search-field">
+      <svg class="search-glass" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Filter entities" aria-label="Filter entities">
+      <button class="search-clear" id="search-clear" type="button" title="Clear search" aria-label="Clear search">×</button>
+    </span>
+    <button class="btn filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="filter-panel" id="filter-panel">
+      <div class="field unlabeled mood-field"><div id="mood"></div></div>
+      <div class="field">
+        <label class="field-label" for="entity-sort">Sort</label>
+        <select id="entity-sort">
+          <option value="most">Popular (all)</option>
+          <option value="most-filtered">Popular (current filter)</option>
+          <option value="least">Unpopular (all)</option>
+          <option value="least-filtered">Unpopular (current filter)</option>
+          <option value="alpha">Alphabetical</option>
+          <option value="kind">Type</option>
+          <option value="wiki">Wikipedia first</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="entity-scope">Show</label>
+        <select id="entity-scope" title="Entities with stories in the current filter (sources and languages), or without any there">
+          <option value="all">All</option>
+          <option value="in" selected>Filter includes</option>
+          <option value="out">Filter excludes</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="field-label" id="entity-kind-label">Type</span>
+        <div id="entity-kind" aria-labelledby="entity-kind-label"></div>
+      </div>
+      <div class="field">
+        <span class="field-label">Outliers</span>
+        <label title="Drop entities whose story count is above the upper quartile fence (Q3 + 1.5×IQR)">
+          <input id="list-outliers" type="checkbox"> Exclude outliers
+        </label>
+      </div>
+      <div class="field">
+        <label class="field-label" for="page-size">Per page</label>
+        <select id="page-size">
+          <option value="20" selected>20</option>
+          <option value="60">60</option>
+          <option value="120">120</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="prefs centered">
+  <nav class="tabs view-switch" id="views" aria-label="View">
+    <button type="button" data-view="list">List</button>
+    <button type="button" data-view="coverage" data-feature="beta-charts" title="Which entities your selection of sources and languages hides">Coverage</button>
+    <button type="button" data-view="distribution" data-feature="beta-charts" title="How often each entity occurs, and how rare it is">Distribution</button>
+    <button type="button" data-view="relationships" title="Which entities appear in the same stories">Relationships</button>
+  </nav>
+  <div class="count-row">
+    <p id="view-count" class="stat view-count"></p>
+    <div class="picker-top" id="list-tools">
+      <select id="entity-group" aria-label="Group entities by">
+        <option value="" selected>Ungrouped</option>
+        <option value="kind">By type</option>
+      </select>
+    </div>
+  </div>
+  <section id="view-list">
+    <table class="entity-table">
+      <thead>
+        <tr>
+          <th class="pick"></th>
+          <th><button type="button" data-sort="alpha">Entity</button></th>
+          <th id="kind-head"><button type="button" data-sort="kind">Type</button></th>
+          <th><button type="button" data-sort="wiki">Wikipedia</button></th>
+          <th class="num"><button type="button" data-sort="most">In All Stories</button></th>
+          <th class="num"><button type="button" data-sort="most-filtered" title="Stories your sources and languages show">In Shown Stories</button></th>
+        </tr>
+      </thead>
+      <tbody id="entities"></tbody>
+    </table>
+    <nav class="entity-pager" id="pager" hidden>
+      <button class="btn" id="prev" type="button">‹ Previous</button>
+      <span id="page-of" class="stat"></span>
+      <button class="btn" id="next" type="button">Next ›</button>
+    </nav>
+  </section>
+  <section id="view-coverage" hidden>
+    <p class="hint">A bubble per pair of counts: across, stories in your selection (sources and languages); up,
+      stories in all; its size, how many entities have those counts. On the dashed line you see all their
+      stories; above it your selection hides some; orange, it hides them all. Hover a bubble to see who; click
+      it, or drag a box, to list them on the right.</p>
+    <div class="coverage">
+      <div class="coverage-wrap"><canvas id="coverage"></canvas><div class="tip" id="cov-tip" hidden></div></div>
+      <div class="cov-side">
+        <div class="tools">
+          <input id="cov-find" type="search" placeholder="Find in the list" aria-label="Find in the list">
+          <select id="cov-show" aria-label="Show">
+            <option value="all">All</option>
+            <option value="unseen">Not in my selection</option>
+            <option value="partly">Partly hidden</option>
+            <option value="seen">All seen</option>
+          </select>
+        </div>
+        <div id="cov-head"><span id="cov-count" class="stat"></span><button id="cov-clear" type="button" hidden>Show all</button></div>
+        <ul id="cov-list" class="entity-list"></ul>
+      </div>
+    </div>
+  </section>
+  <section id="view-distribution" hidden>
+    <p class="hint">Each entity that appears in a story, commonest first. On the left: how many stories it is in — solid,
+      the total corpus; dashed, the stories your sources and languages show (the same line, when that is the whole
+      collection). On the right: inverse document frequency, how rare it is across the collection. Discard outliers
+      drops entities with unusually many stories so the scale fits the rest. Drag the band at the bottom to zoom;
+      hover an entity for the numbers; click it for its stories.</p>
+    <div class="dist-tools">
+      <ul class="dist-legend">
+        <li><i class="swatch"></i>Total corpus</li>
+        <li><i class="swatch shown"></i>Shown stories</li>
+        <li><i class="swatch idf"></i>Inverse document frequency</li>
+      </ul>
+      <label title="Drop entities whose story count is above the upper quartile fence (Q3 + 1.5×IQR)">
+        <input id="dist-outliers" type="checkbox"> Discard outliers
+      </label>
+      <button id="dist-reset" class="btn" type="button" hidden>Reset zoom</button>
+    </div>
+    <div class="coverage-wrap"><canvas id="distribution"></canvas><div class="tip" id="dist-tip" hidden></div></div>
+  </section>
+  <section id="view-relationships" hidden>
+    <p class="hint">The entities in the most shown stories, around a circle in a wedge per type. A line joins two that
+      appear in the same stories: the more stories they share, the thicker it is. Hover an entity for its links;
+      click to select it (and others): only the selected ones' links show. Double-click it for its stories.</p>
+    <div class="dist-tools">
+      <label>Entities <select id="rel-limit">
+        <option value="30">30</option><option value="60" selected>60</option><option value="100">100</option><option value="150">150</option>
+      </select></label>
+      <label>Shared stories, at least <select id="rel-min">
+        <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option>
+      </select></label>
+      <select id="rel-color" aria-label="Colour">
+        <option value="type" selected>Color by type</option><option value="popularity">Color by popularity</option>
+      </select>
+      <button id="rel-clear" class="btn" type="button" hidden>Clear selection</button>
+    </div>
+    <div class="coverage-wrap"><canvas id="relationships"></canvas>
+      <button id="rel-add" class="btn rel-add" type="button" disabled title="Open Stories with the selected entities in the search (stories with any of them)">Add selected to search</button><div class="tip" id="rel-tip" hidden></div></div>
+  </section>
+</main>
+<script type="module" src="/ui/dist/entities.js"></script>
+</body>
+</html>

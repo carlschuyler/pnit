@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snooooze Feed Info</title>
+<link rel="stylesheet" href="/ui/common.css">
+<link rel="icon" href="/ui/favicon.png">
+<link rel="apple-touch-icon" href="/ui/apple-touch-icon.png">
+<style>
+  .feed-info dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+  .feed-info dt { color: var(--text-2); }
+  .feed-info dd { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+</header>
+<main class="prefs centered feed-info">
+  <h2 id="feed-name">Feed Info</h2>
+  <dl id="feed-facts"></dl>
+</main>
+<script type="module" src="/ui/dist/feed-info.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "pnit-ui",
+  "private": true,
+  "description": "The web UI's TypeScript (ui/src): checked by tsc, bundled per page by esbuild into ui/dist",
+  "scripts": {
+    "check": "tsc",
+    "clean": "node -e \"require('fs').rmSync('ui/dist', { recursive: true, force: true })\"",
+    "bundle": "esbuild ui/src/about.ts ui/src/admin.ts ui/src/article-stats.ts ui/src/article-translated.ts ui/src/clusters.ts ui/src/entities.ts ui/src/feed-info.ts ui/src/fetch.ts ui/src/index.ts ui/src/preferences.ts ui/src/sources.ts --bundle --format=esm --target=es2022 --outdir=ui/dist",
+    "build": "tsc && node -e \"require('fs').rmSync('build/ui-dist', { recursive: true, force: true })\" && esbuild ui/src/about.ts ui/src/admin.ts ui/src/article-stats.ts ui/src/article-translated.ts ui/src/clusters.ts ui/src/entities.ts ui/src/feed-info.ts ui/src/fetch.ts ui/src/index.ts ui/src/preferences.ts ui/src/sources.ts --bundle --format=esm --target=es2022 --outdir=build/ui-dist --minify --entry-names=[name]-[hash] --metafile=build/ui-dist/meta.json",
+    "watch": "npm run clean && npm run bundle -- --watch=forever"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

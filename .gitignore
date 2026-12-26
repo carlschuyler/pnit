@@ -1,0 +1,14 @@
+pnit.db
+__pycache__/
+*.pyc
+.venv/
+.envrc
+pnit.db-wal
+pnit.db-shm
+enricher/names.db*
+enricher/names/
+enricher/dumps/
+node_modules/
+ui/dist/
+build/
+enricher/reports/

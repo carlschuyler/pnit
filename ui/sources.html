@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snooooze Sources</title>
+<link rel="stylesheet" href="/ui/common.css">
+<link rel="icon" href="/ui/favicon.png">
+<link rel="apple-touch-icon" href="/ui/apple-touch-icon.png">
+<style>
+  .source-editor .picker-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .source-editor .picker-top input[type=search] { flex: 1; min-width: 160px; }
+  .source-editor .picker-list { max-height: none; }
+  .source-editor .with-cols, .source-editor .cols-head { display: grid; grid-template-columns: var(--cols); gap: 8px; align-items: center; text-align: left; }
+  .source-editor .more-info { font-size: 12px; margin-left: 6px; white-space: nowrap; }
+  .source-editor .picker-list .read-only { display: flex; gap: 8px; align-items: baseline; padding: 4px 6px; }
+  .source-editor .picker-list .read-only.with-cols { display: grid; }
+  .source-editor button.add { width: 20px; height: 20px; padding: 0; border: 1px solid var(--border); border-radius: 4px;
+    background: none; color: var(--text); cursor: pointer; line-height: 1; }
+  .source-editor button.add:hover { background: var(--hover); }
+  .source-editor summary button.add { margin-right: 6px; }
+  .source-editor .grouped details.group > label { margin-left: 0; } /* not the shared .prefs indent: the columns stay put */
+  .source-editor .grouped .with-cols > :nth-child(2), .source-editor .grouped .cols-head > :nth-child(2) { padding-left: 40px; }
+  .source-editor .cols-head button.sort { all: unset; cursor: pointer; text-align: left; }
+  .source-editor .cols-head button.sort:hover { color: var(--text); }
+  .source-editor .cols-head button.sort[aria-pressed="true"] { color: var(--text); font-weight: 600; }
+  .source-editor .source-name { display: flex; gap: 6px; align-items: center; min-width: 0; }
+  .source-editor .cols-head { font-size: 12px; color: var(--text-2); padding: 0 6px; }
+  .source-editor .with-cols > * { min-width: 0; }
+  .source-editor .labels { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; font-size: 12px; }
+  .source-editor .labels input { flex: 1; min-width: 80px; font-size: 12px; }
+  .source-editor .labels-btn { all: unset; cursor: pointer; color: var(--text-2); }
+  .source-editor .labels-btn:hover { color: var(--text); text-decoration: underline; }
+  .source-editor details.group > summary { font-weight: 600; cursor: pointer; margin: 8px 0 2px; list-style: none; display: flex; align-items: center; }
+  .source-editor details.group > summary::-webkit-details-marker { display: none; }
+  .source-editor details.group > summary::before, .source-editor details.group[open] > summary::before { content: none; } /* the shared .prefs arrow: this page's comes after + */
+  .source-editor details.group > summary .arrow { flex: none; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+</header>
+<main class="prefs centered source-editor">
+  <h2 id="source-heading">Sources</h2>
+  <p class="stat" id="source-count"></p>
+  <div id="editor"></div>
+</main>
+<script type="module" src="/ui/dist/sources.js"></script>
+</body>
+</html>

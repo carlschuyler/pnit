@@ -1,0 +1,656 @@
+# PNIT feed list. One feed URL per line. Lines starting with # are ignored.
+# An optional source name after the URL overrides the feed's own title.
+# An optional lang=<code> at the end overrides the language the feed declares.
+# An optional country=<code> (ISO 3166, e.g. IN) names the country a feed covers; international
+# and topical feeds have none.
+# A source's labels are in the database: admins change them on the Sources page (a new feed starts
+# with none). The label starter makes it a starter source: in a new user's My Sources, and added to
+# every user's My Sources (once, with a notice) when it's labelled so later. The label paywall marks a
+# source that usually has a paywall (a user may tick those they subscribe to: label i-paid for them).
+# Seeded with RSS/Atom examples from docs/VISION.md Phase 1.
+
+# Tech
+https://feeds.arstechnica.com/arstechnica/index  lang=en
+https://lwn.net/headlines/newrss
+https://rss.slashdot.org/Slashdot/slashdotMain
+https://www.theregister.com/headlines.atom  lang=en
+
+# News
+https://feeds.npr.org/1001/rss.xml  country=US
+https://feeds.bbci.co.uk/news/rss.xml
+https://www.theguardian.com/world/rss
+https://www.aljazeera.com/xml/rss/all.xml
+https://www.propublica.org/feeds/propublica/main  country=US
+https://www.democracynow.org/democracynow.rss  Democracy Now!  lang=en  country=US
+
+# Science / space
+https://www.sciencedaily.com/rss/all.xml
+https://www.nasa.gov/feed/
+
+# Sports (URLs unchecked)
+https://feeds.bbci.co.uk/sport/rss.xml  BBC Sport
+https://www.espn.com/espn/rss/news  ESPN  lang=en  country=US
+https://www.theguardian.com/sport/rss  Guardian Sport
+
+# Travel (URLs unchecked)
+https://www.theguardian.com/travel/rss  Guardian Travel
+https://rss.nytimes.com/services/xml/rss/nyt/Travel.xml  NYT Travel  lang=en
+https://www.cntraveler.com/feed/rss  Condé Nast Traveler  lang=en
+
+# From Pinboard bookmarks (publishers bookmarked repeatedly, 2025-2026)
+# Magazines / longform
+https://www.theatlantic.com/feed/all/  country=US
+https://www.newyorker.com/feed/everything  New Yorker  country=US
+https://theconversation.com/us/articles.atom  country=US
+https://feeds.businessinsider.com/custom/all  lang=en  country=US
+
+# Science
+https://www.quantamagazine.org/feed/
+https://www.newscientist.com/feed/home/
+https://scitechdaily.com/feed/
+https://www.scientificamerican.com/platform/syndication/rss/
+
+# Tech / AI
+https://news.ycombinator.com/rss  lang=en
+https://thenewstack.io/feed/
+https://hackaday.com/blog/feed/
+https://www.marktechpost.com/feed/
+https://towardsdatascience.com/feed
+https://futureoflife.org/feed/
+
+# Fiction / culture
+https://reactormag.com/feed/
+https://www.smokelong.com/feed/
+
+# From Pinboard bookmarks (older, tagged `feed` or long-standing blogs)
+https://www.printmag.com/feed/
+https://wingsradio.org/wordpress/?feed=rss2  WINGS
+https://newdimensions.org/feed/
+https://api.axios.com/feed/  country=US
+https://martinfowler.com/feed.atom  lang=en
+https://www.jwz.org/blog/feed/
+https://www.jeremykun.com/index.xml
+
+# Costa Rica
+https://ticotimes.net/feed  The Tico Times  country=CR
+https://thecostaricanews.com/feed  country=CR
+https://elmundo.cr/feed/  country=CR
+https://delfino.cr/feed  country=CR
+https://www.nacion.com/rss/  country=CR
+
+# Russian
+https://meduza.io/rss/all  Meduza  country=RU
+https://feeds.bbci.co.uk/russian/rss.xml  country=RU
+https://novayagazeta.eu/feed/rss  Новая газета Европа  country=RU
+
+# Hungarian (Telex onward: URLs unchecked)
+https://hvg.hu/rss  country=HU
+https://444.hu/feed  country=HU
+https://telex.hu/rss  Telex  lang=hu  country=HU
+https://index.hu/24ora/rss/  Index  lang=hu  country=HU
+https://24.hu/feed/  24.hu  lang=hu  country=HU
+https://www.portfolio.hu/rss/all.xml  Portfolio  lang=hu  country=HU
+https://magyarnemzet.hu/feed/  Magyar Nemzet  lang=hu  country=HU
+
+# Dutch
+https://feeds.nos.nl/nosnieuwsalgemeen  NOS  country=NL
+https://www.nu.nl/rss/Algemeen  NU.nl  country=NL
+https://www.volkskrant.nl/voorpagina/rss.xml  de Volkskrant  country=NL
+
+# Italian (ANSA onward: URLs unchecked)
+https://www.repubblica.it/rss/homepage/rss2.0.xml  la Repubblica  country=IT
+https://www.ansa.it/sito/ansait_rss.xml  ANSA  lang=it  country=IT
+https://xml2.corriereobjects.it/rss/homepage.xml  Corriere della Sera  lang=it  country=IT
+https://www.ilpost.it/feed/  Il Post  lang=it  country=IT
+https://www.ilfattoquotidiano.it/feed/  Il Fatto Quotidiano  lang=it  country=IT
+https://www.ilsole24ore.com/rss/italia.xml  Il Sole 24 Ore  lang=it  country=IT
+https://www.rainews.it/rss/tutti  Rai News  lang=it  country=IT
+
+# German
+https://www.tagesschau.de/xml/rss2/  tagesschau  country=DE
+https://www.spiegel.de/schlagzeilen/index.rss  DER SPIEGEL  country=DE
+https://rss.dw.com/xml/rss-de-all  DW Deutsch
+
+# French
+https://www.lemonde.fr/rss/une.xml  Le Monde  country=FR
+https://www.france24.com/fr/rss  France 24
+https://www.rfi.fr/fr/rss  RFI
+
+# Lithuanian
+https://www.lrt.lt/?rss  LRT  country=LT
+
+# Malay (these feeds wrongly declare English)
+https://www.bharian.com.my/feed  Berita Harian  lang=ms  country=MY
+https://www.utusan.com.my/feed/  Utusan Malaysia  country=MY
+https://www.hmetro.com.my/feed  Harian Metro  lang=ms  country=MY
+
+# Indonesian
+https://feeds.bbci.co.uk/indonesia/rss.xml  BBC News Indonesia  country=ID
+https://www.antaranews.com/rss/terkini.xml  ANTARA  country=ID
+https://www.cnnindonesia.com/nasional/rss  CNN Indonesia  lang=id  country=ID
+
+# Amharic
+https://feeds.bbci.co.uk/amharic/rss.xml  BBC News አማርኛ  country=ET
+
+# Arabic
+https://feeds.bbci.co.uk/arabic/rss.xml
+https://rss.dw.com/xml/rss-ar-all  DW عربية
+https://www.france24.com/ar/rss  فرانس 24
+
+# Persian
+https://feeds.bbci.co.uk/persian/rss.xml  BBC فارسی  country=IR
+https://parsi.euronews.com/rss  یورونیوز فارسی  country=IR
+
+# Portuguese
+https://feeds.bbci.co.uk/portuguese/rss.xml  country=BR
+https://g1.globo.com/rss/g1/  country=BR
+https://feeds.folha.uol.com.br/emcimadahora/rss091.xml  Folha de S.Paulo  country=BR
+https://www.rtp.pt/noticias/rss  RTP Notícias  country=PT
+https://rss.dw.com/xml/rss-br-all  DW Brasil  country=BR
+https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml  Agência Brasil  lang=pt  country=BR
+https://www.brasildefato.com.br/rss2.xml  Brasil de Fato  lang=pt  country=BR
+https://www.cnnbrasil.com.br/feed/  CNN Brasil  lang=pt  country=BR
+https://www.riotimesonline.com/feed/  The Rio Times  lang=en  country=BR
+
+# Mauritius
+https://defimedia.info/rss.xml  country=MU
+https://newsmoris.com/feed/  country=MU
+https://ionnews.mu/feed/  ION News  lang=fr  country=MU
+
+# Botswana
+https://www.thegazette.news/feed/  country=BW
+https://www.weekendpost.co.bw/feed  country=BW
+
+# Belgium
+https://www.vrt.be/vrtnws/nl.rss.articles.xml  VRT NWS  country=BE
+https://www.hln.be/home/rss.xml  HLN  country=BE
+https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml  RTBF  country=BE
+
+# Netherlands (English)
+https://www.dutchnews.nl/feed/  country=NL
+
+# Ukraine (English)
+https://kyivindependent.com/news-archive/rss/  The Kyiv Independent  lang=en  country=UA
+https://www.kyivpost.com/feed  Kyiv Post  country=UA
+https://www.ukrinform.net/rss/block-lastnews  Ukrinform  country=UA
+https://www.pravda.com.ua/eng/rss/  Ukrainska Pravda (English)  country=UA
+
+# Ukraine (Ukrainian)
+https://www.pravda.com.ua/rss/  Українська правда  country=UA
+https://www.ukrinform.ua/rss/block-lastnews  Укрінформ  lang=uk  country=UA
+https://feeds.bbci.co.uk/ukrainian/rss.xml  BBC News Україна  country=UA
+https://suspilne.media/rss/all.rss  Суспільне  country=UA
+
+# Bulgarian
+https://www.bta.bg/bg/rss/free  БТА  country=BG
+https://www.dnevnik.bg/rss/  Дневник  country=BG
+https://www.mediapool.bg/rss/  Mediapool  country=BG
+https://www.capital.bg/rss/  Капитал  country=BG
+https://www.24chasa.bg/rss  24 часа  country=BG
+
+# Singapore
+https://www.channelnewsasia.com/rssfeeds/8395986  CNA  lang=en  country=SG
+https://www.straitstimes.com/news/singapore/rss.xml  The Straits Times  country=SG
+https://theindependent.sg/feed/  The Independent Singapore  country=SG
+
+# Australia
+https://www.abc.net.au/news/feed/51120/rss.xml  ABC News (Australia)  country=AU
+https://www.theguardian.com/australia-news/rss  Guardian Australia  country=AU
+https://www.smh.com.au/rss/feed.xml  The Sydney Morning Herald  country=AU
+https://www.crikey.com.au/feed/  country=AU
+https://theconversation.com/au/articles.atom  The Conversation (AU)  country=AU
+
+# UK
+https://feeds.bbci.co.uk/news/uk/rss.xml  BBC News (UK)  country=GB
+https://www.theguardian.com/uk-news/rss  The Guardian (UK)  country=GB
+https://feeds.skynews.com/feeds/rss/uk.xml  Sky News  country=GB
+https://www.channel4.com/news/feed  country=GB
+https://inews.co.uk/feed  country=GB
+
+# New Zealand
+https://www.rnz.co.nz/rss/national.xml  RNZ  lang=en  country=NZ
+https://www.nzherald.co.nz/arc/outboundfeeds/rss/curated/78/?outputType=xml  NZ Herald  country=NZ
+https://www.stuff.co.nz/rss  Stuff  lang=en  country=NZ
+https://newsroom.co.nz/feed/  country=NZ
+https://www.1news.co.nz/arc/outboundfeeds/rss/?outputType=xml  1News  country=NZ
+
+# Madagascar
+https://midi-madagasikara.mg/feed/  Midi Madagasikara  country=MG
+https://newsmada.com/feed/  Newsmada  country=MG
+https://www.2424.mg/feed/  2424.mg  country=MG
+
+# Cyprus
+https://cyprus-mail.com/feed/  Cyprus Mail  lang=en  country=CY
+https://in-cyprus.philenews.com/feed/  in-cyprus  country=CY
+https://www.philenews.com/feed/  Φιλελεύθερος  country=CY
+https://politis.com.cy/feed/  Πολίτης  lang=el  country=CY
+
+# Greece
+https://www.naftemporiki.gr/feed/  Ναυτεμπορική  country=GR
+https://www.ertnews.gr/feed/  ΕΡΤ  country=GR
+https://greekreporter.com/feed/  Greek Reporter  country=GR
+
+# Romania
+https://www.digi24.ro/rss  Digi24  lang=ro  country=RO
+https://hotnews.ro/feed  HotNews.ro  country=RO
+https://www.g4media.ro/feed  G4Media.ro  country=RO
+https://www.libertatea.ro/rss  Libertatea  country=RO
+
+# Baltic states (LRT, Lithuanian, is above)
+https://www.lrt.lt/en/news-in-english?rss  LRT English  country=LT
+https://www.lsm.lv/rss/  LSM  country=LV
+https://eng.lsm.lv/rss/  LSM English  country=LV
+https://www.postimees.ee/rss  Postimees  country=EE
+
+# Finland
+https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_UUTISET  Yle Uutiset  country=FI
+https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_NEWS  Yle News  country=FI
+https://www.hs.fi/rss/tuoreimmat.xml  Helsingin Sanomat  country=FI
+
+# Sweden
+https://www.svt.se/nyheter/rss.xml  SVT Nyheter  country=SE
+https://www.dn.se/rss/  Dagens Nyheter  country=SE
+https://api.sr.se/api/rss/program/83  Ekot  country=SE
+https://www.thelocal.se/feeds/rss.php  The Local Sweden  country=SE
+https://rss.aftonbladet.se/rss2/small/pages/sections/senastenytt/  Aftonbladet  lang=sv  country=SE
+
+# Austria
+https://rss.orf.at/news.xml  ORF  country=AT
+https://www.derstandard.at/rss  derStandard  country=AT
+https://www.diepresse.com/rss/  Die Presse  lang=de  country=AT
+https://kurier.at/xml/rss  Kurier  lang=de  country=AT
+
+# Switzerland
+https://www.srf.ch/news/bnf/rss/1646  SRF  lang=de  country=CH
+https://www.nzz.ch/recent.rss  NZZ  country=CH
+https://www.rts.ch/info/?format=rss/news  RTS  country=CH
+https://www.letemps.ch/articles.rss  Le Temps  country=CH
+https://www.rsi.ch/info/?f=rss  RSI  country=CH
+
+# Ethiopia (BBC News አማርኛ is under Amharic)
+https://addisfortune.news/feed/  Addis Fortune  country=ET
+https://www.ethiopia-insight.com/feed/  Ethiopia Insight  country=ET
+https://www.fanabc.com/english/feed/  Fana  country=ET
+
+# Congo
+https://actualite.cd/feed  Actualite.cd  country=CD
+https://www.adiac-congo.com/rss.xml  Les Dépêches de Brazzaville  country=CG
+
+# Rwanda
+https://www.ktpress.rw/feed/  KT Press  country=RW
+https://taarifa.rw/feed/  Taarifa Rwanda  country=RW
+
+# North Africa
+https://en.hespress.com/feed  Hespress English  country=MA
+https://www.hespress.com/feed  هسبريس  country=MA
+https://www.tsa-algerie.com/feed/  TSA Algérie  country=DZ
+https://kapitalis.com/tunisie/feed/  Kapitalis  country=TN
+https://lapresse.tn/feed/  La Presse de Tunisie  country=TN
+https://www.businessnews.com.tn/feed  Business News (Tunisia)  country=TN
+https://libyaherald.com/feed/  Libya Herald  country=LY
+https://www.egyptindependent.com/feed/  Egypt Independent  country=EG
+https://www.madamasr.com/en/feed/  Mada Masr  country=EG
+https://www.dailynewsegypt.com/feed/  Daily News Egypt  country=EG
+https://www.dabangasudan.org/en/feed  Dabanga  country=SD
+https://www.youm7.com/rss/SectionRss?SectionID=65  اليوم السابع  lang=ar  country=EG
+https://www.almasryalyoum.com/rss/rssfeeds  المصري اليوم  lang=ar  country=EG
+
+# Amazigh (Berber); URLs unchecked
+https://amazighworldnews.com/feed/  Amazigh World News  lang=en
+https://amazigh24.com/en/feed/  Amazigh 24  lang=en
+https://en.akalpress.com/feed/  AkalPress  lang=en
+https://www.aps.dz/tamazight-tif?format=feed&type=rss  APS Tamazight  lang=ber  country=DZ
+
+# Mexico
+https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml  El Universal  country=MX
+https://mexiconewsdaily.com/feed/  Mexico News Daily  country=MX
+
+# South America (Brazil: BBC Brasil, g1, Folha are under Portuguese)
+https://www.clarin.com/rss/lo-ultimo/  Clarín  country=AR
+https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml  La Nación (Argentina)  country=AR
+https://buenosairesherald.com/feed  Buenos Aires Herald  country=AR
+https://www.opinion.com.bo/rss/  Opinión Bolivia  lang=es  country=BO
+https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml  La Tercera  country=CL
+https://www.ciperchile.cl/feed/  CIPER Chile  country=CL
+https://www.eltiempo.com/rss/colombia.xml  El Tiempo  lang=es  country=CO
+https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml  Semana  country=CO
+https://www.elcomercio.com/feed/  El Comercio (Ecuador)  country=EC
+https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml  El Universo  country=EC
+https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml  ABC Color  country=PY
+https://rpp.pe/feed  RPP Noticias  country=PE
+https://elcomercio.pe/arc/outboundfeeds/rss/?outputType=xml  El Comercio (Perú)  country=PE
+https://demerarawaves.com/feed/  Demerara Waves  country=GY
+https://www.kaieteurnewsonline.com/feed/  Kaieteur News  country=GY
+https://www.starnieuws.com/rss/starnieuws.rss  Starnieuws  lang=nl  country=SR
+https://dwtonline.com/feed/  de Ware Tijd  country=SR
+https://ladiaria.com.uy/feeds/articulos/  la diaria  country=UY
+https://elpitazo.net/feed/  El Pitazo  country=VE
+https://talcualdigital.com/feed/  TalCual  country=VE
+https://www.lostiempos.com/rss.xml  Los Tiempos  lang=es  country=BO
+https://www.ultimahora.com/rss  Última Hora  lang=es  country=PY
+https://www.elobservador.com.uy/rss/home.xml  El Observador  lang=es  country=UY
+
+# Central America (Costa Rica is above; URLs unchecked)
+https://www.prensalibre.com/feed/  Prensa Libre  lang=es  country=GT
+https://prensacomunitaria.org/feed/  Prensa Comunitaria  lang=es  country=GT
+https://amandala.com.bz/news/feed/  Amandala  lang=en  country=BZ
+https://www.breakingbelizenews.com/feed/  Breaking Belize News  lang=en  country=BZ
+https://criterio.hn/feed/  Criterio.hn  lang=es  country=HN
+https://contracorriente.red/feed/  Contracorriente  lang=es  country=HN
+https://elfaro.net/es/rss  El Faro  lang=es  country=SV
+https://gatoencerrado.news/feed/  Gato Encerrado  lang=es  country=SV
+https://confidencial.digital/feed/  Confidencial  lang=es  country=NI
+https://www.divergentes.com/feed/  Divergentes  lang=es  country=NI
+https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml  La Prensa (Panamá)  lang=es  country=PA
+https://www.newsroompanama.com/feed  Newsroom Panama  lang=en  country=PA
+
+# Pacific islands
+https://www.rnz.co.nz/rss/pacific.xml  RNZ Pacific  lang=en
+https://islandsbusiness.com/feed/  Islands Business
+https://www.fbcnews.com.fj/feed/  FBC News  country=FJ
+https://www.postcourier.com.pg/feed/  Post-Courier  country=PG
+https://matangitonga.to/rss.xml  Matangi Tonga  country=TO
+
+# Caribbean
+https://jamaica-gleaner.com/feed/rss.xml  The Gleaner  country=JM
+https://www.jamaicaobserver.com/feed/  Jamaica Observer  country=JM
+https://barbadostoday.bb/feed/  Barbados Today  country=BB
+https://www.nationnews.com/feed/  Nation News (Barbados)  country=BB
+https://www.tribune242.com/rss/headlines/  The Tribune (Bahamas)  country=BS
+https://www.diariolibre.com/rss/portada.xml  Diario Libre  lang=es  country=DO
+https://www.elnuevodia.com/arc/outboundfeeds/rss/?outputType=xml  El Nuevo Día  country=PR
+https://www.14ymedio.com/rss/  14ymedio  country=CU
+https://www.cibercuba.com/rss.xml  CiberCuba  country=CU
+https://lenouvelliste.com/rss  Le Nouvelliste (English)  country=HT
+https://haitiantimes.com/feed/  The Haitian Times  country=HT
+
+# Armenia
+https://news.am/eng/rss/  NEWS.am  country=AM
+https://news.am/arm/rss/  NEWS.am (Հայերեն)  country=AM
+https://hetq.am/en/rss  Hetq  country=AM
+https://armenianweekly.com/feed/  The Armenian Weekly  country=AM
+
+# Georgia
+https://civil.ge/feed  Civil Georgia  country=GE
+https://netgazeti.ge/feed/  Netgazeti  lang=ka  country=GE
+https://publika.ge/feed/  პუბლიკა  country=GE
+
+# South Caucasus
+https://jam-news.net/feed/  JAMnews
+https://oc-media.org/feed/  OC Media
+
+# Azerbaijan
+https://feeds.bbci.co.uk/azeri/rss.xml  BBC News Azərbaycanca  lang=az  country=AZ
+
+# North Caucasus
+https://www.kavkaz-uzel.eu/articles.rss  Кавказский узел  lang=ru  country=RU
+
+# Central Asia
+https://eurasianet.org/rss  Eurasianet  lang=en
+https://timesca.com/feed/  The Times of Central Asia  lang=en
+https://astanatimes.com/feed/  The Astana Times  lang=en  country=KZ
+https://kun.uz/news/rss  Kun.uz  lang=uz  country=UZ
+https://daryo.uz/feed/  Daryo  lang=uz  country=UZ
+https://feeds.bbci.co.uk/uzbek/rss.xml  BBC O'zbek  lang=uz  country=UZ
+https://24.kg/rss/  24.kg  lang=ru  country=KG
+https://feeds.bbci.co.uk/kyrgyz/rss.xml  BBC Кыргыз  lang=ky  country=KG
+https://turkmen.news/feed/  Turkmen.news  country=TM
+https://www.hronikatm.com/feed/  Хроника Туркменистана  lang=ru  country=TM
+
+# Russia's republics, non-Russian languages
+https://www.azatliq.org/api/zpjoil-vomx-tpe__mp  Азатлык Радиосы  country=RU
+
+# Mongolia
+https://ikon.mn/rss  iKon.mn  lang=mn  country=MN
+
+# Bhutan
+https://thebhutanese.bt/feed/  The Bhutanese  country=BT
+
+# Nepal
+https://english.onlinekhabar.com/feed  OnlineKhabar English  country=NP
+https://www.onlinekhabar.com/feed  अनलाइनखबर  lang=ne  country=NP
+https://www.setopati.com/feed  सेतोपाटी  lang=ne  country=NP
+https://feeds.bbci.co.uk/nepali/rss.xml  BBC News नेपाली  country=NP
+
+# Tibet
+https://www.phayul.com/feed/  Phayul
+https://www.tibetanreview.net/feed/  Tibetan Review
+https://tibet.net/feed/  Central Tibetan Administration
+https://www.rfa.org/tibetan/rss2.xml  RFA Tibetan  lang=bo
+
+# Uyghur
+https://www.rfa.org/uyghur/rss2.xml  RFA Uyghur
+
+# India (English; The Times of India comes through the Apify connector)
+https://www.thehindu.com/feeder/default.rss  The Hindu  lang=en  country=IN
+https://indianexpress.com/feed/  The Indian Express  lang=en  country=IN
+https://feeds.feedburner.com/ndtvnews-top-stories  NDTV  lang=en  country=IN
+https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml  Hindustan Times  lang=en  country=IN
+https://www.livemint.com/rss/news  Mint  lang=en  country=IN
+https://feeds.feedburner.com/ScrollinArticles.rss  Scroll  lang=en  country=IN
+https://thewire.in/rss  The Wire (India)  lang=en  country=IN
+https://theprint.in/feed/  ThePrint  lang=en  country=IN
+
+# India (other languages)
+https://feeds.bbci.co.uk/hindi/rss.xml  BBC News हिन्दी  lang=hi  country=IN
+https://www.amarujala.com/rss/breaking-news.xml  अमर उजाला  lang=hi  country=IN
+https://feeds.feedburner.com/ndtvkhabar-latest  NDTV इंडिया  lang=hi  country=IN
+https://feeds.bbci.co.uk/bengali/rss.xml  BBC News বাংলা  lang=bn  country=BD
+https://eisamay.com/rssfeedsdefault.cms  এই সময়  lang=bn  country=IN
+https://feeds.bbci.co.uk/tamil/rss.xml  BBC News தமிழ்  lang=ta  country=IN
+https://tamil.samayam.com/rssfeedsdefault.cms  சமயம் தமிழ்  lang=ta  country=IN
+https://feeds.bbci.co.uk/telugu/rss.xml  BBC News తెలుగు  lang=te  country=IN
+https://telugu.samayam.com/rssfeedsdefault.cms  సమయం తెలుగు  lang=te  country=IN
+https://feeds.bbci.co.uk/marathi/rss.xml  BBC News मराठी  lang=mr  country=IN
+https://maharashtratimes.com/rssfeedsdefault.cms  महाराष्ट्र टाइम्स  lang=mr  country=IN
+https://feeds.bbci.co.uk/gujarati/rss.xml  BBC News ગુજરાતી  lang=gu  country=IN
+https://www.iamgujarat.com/rssfeedsdefault.cms  I am Gujarat  lang=gu  country=IN
+https://vijaykarnataka.com/rssfeedsdefault.cms  ವಿಜಯ ಕರ್ನಾಟಕ  lang=kn  country=IN
+https://malayalam.samayam.com/rssfeedsdefault.cms  സമയം മലയാളം  lang=ml  country=IN
+https://feeds.bbci.co.uk/punjabi/rss.xml  BBC News ਪੰਜਾਬੀ  lang=pa  country=IN
+
+# Pakistan (English)
+https://www.dawn.com/feeds/home  Dawn  lang=en  country=PK
+https://tribune.com.pk/feed/home  The Express Tribune  lang=en  country=PK
+https://www.thenews.com.pk/rss/1/1  The News International  lang=en  country=PK
+https://www.geo.tv/rss/1/1  Geo News  lang=en  country=PK
+https://www.brecorder.com/feeds/latest-news  Business Recorder  lang=en  country=PK
+
+# Pakistan (other languages)
+https://feeds.bbci.co.uk/urdu/rss.xml  BBC News اردو  lang=ur  country=PK
+https://urdu.geo.tv/rss/1/1  جیو نیوز  lang=ur  country=PK
+https://www.express.pk/feed/  ایکسپریس  lang=ur  country=PK
+https://www.dawnnews.tv/feeds/home  ڈان نیوز  lang=ur  country=PK
+
+# Afghanistan (English)
+https://tolonews.com/rss.xml  TOLOnews  lang=en  country=AF
+https://pajhwok.com/feed/  Pajhwok  lang=en  country=AF
+https://www.khaama.com/feed/  Khaama Press  lang=en  country=AF
+https://amu.tv/feed/  Amu TV  lang=en  country=AF
+https://kabulnow.com/feed/  KabulNow  lang=en  country=AF
+
+# Afghanistan (Dari and Pashto; BBC Pashto also covers Pakistan)
+https://www.etilaatroz.com/feed/  اطلاعات روز  lang=fa  country=AF
+https://8am.media/feed/  هشت صبح  lang=fa  country=AF
+https://feeds.bbci.co.uk/pashto/rss.xml  BBC پښتو  lang=ps  country=AF
+
+# Taiwan (URLs unchecked)
+https://www.taipeitimes.com/xml/index.rss  Taipei Times  lang=en  country=TW
+https://api.taiwantoday.tw/nspp_en/rss.php?unit=379  Taiwan Today  lang=en  country=TW
+https://news.ltn.com.tw/rss/all.xml  自由時報  lang=zh  country=TW
+https://news.pts.org.tw/xml/newsfeed.xml  公視新聞  lang=zh  country=TW
+https://udn.com/rssfeed/news/2/6638?ch=news  聯合新聞網  lang=zh  country=TW
+
+# South Korea (URLs unchecked)
+https://en.yna.co.kr/RSS/news.xml  Yonhap News (English)  lang=en  country=KR
+https://www.koreaherald.com/common/rss_xml.php?ct=102  The Korea Herald  lang=en  country=KR
+https://www.koreatimes.co.kr/www/rss/nation.xml  The Korea Times  lang=en  country=KR
+https://english.hani.co.kr/rss/  Hankyoreh (English)  lang=en  country=KR
+https://www.yna.co.kr/rss/news.xml  연합뉴스  lang=ko  country=KR
+https://www.hani.co.kr/rss/  한겨레  lang=ko  country=KR
+https://www.khan.co.kr/rss/rssdata/total_news.xml  경향신문  lang=ko  country=KR
+https://feeds.bbci.co.uk/korean/rss.xml  BBC News 코리아  lang=ko  country=KR
+
+# Japan (URLs unchecked)
+https://www.japantimes.co.jp/feed/  The Japan Times  lang=en  country=JP
+https://japantoday.com/feed  Japan Today  lang=en  country=JP
+https://mainichi.jp/rss/etc/english_latest.rss  The Mainichi (English)  lang=en  country=JP
+https://www.nhk.or.jp/rss/news/cat0.xml  NHKニュース  lang=ja  country=JP
+https://www.asahi.com/rss/asahi/newsheadlines.rdf  朝日新聞  lang=ja  country=JP
+https://mainichi.jp/rss/etc/mainichi-flash.rss  毎日新聞  lang=ja  country=JP
+
+# Bangladesh (BBC News বাংলা is under India; URLs unchecked)
+https://www.thedailystar.net/frontpage/rss.xml  The Daily Star  lang=en  country=BD
+https://www.tbsnews.net/top-news/rss.xml  The Business Standard  lang=en  country=BD
+https://en.prothomalo.com/feed/  Prothom Alo English  lang=en  country=BD
+https://www.prothomalo.com/feed/  প্রথম আলো  lang=bn  country=BD
+https://www.dhakatribune.com/feed/  Dhaka Tribune  lang=en  country=BD
+
+# Myanmar (URLs unchecked)
+https://www.irrawaddy.com/feed  The Irrawaddy  lang=en  country=MM
+https://myanmar-now.org/en/feed/  Myanmar Now  lang=en  country=MM
+https://www.frontiermyanmar.net/en/feed/  Frontier Myanmar  lang=en  country=MM
+https://burma.irrawaddy.com/feed  ဧရာဝတီ  lang=my  country=MM
+https://feeds.bbci.co.uk/burmese/rss.xml  BBC News မြန်မာ  lang=my  country=MM
+
+# Cambodia (URLs unchecked)
+https://www.khmertimeskh.com/feed/  Khmer Times  lang=en  country=KH
+https://cambojanews.com/feed/  CamboJA News  lang=en  country=KH
+https://vodenglish.news/feed/  VOD English  lang=en  country=KH
+https://www.rfa.org/khmer/rss2.xml  RFA ខ្មែរ  lang=km  country=KH
+
+# Africa (regional and BBC language services)
+https://feeds.bbci.co.uk/news/world/africa/rss.xml  BBC News Africa
+https://www.africanews.com/feed/rss  Africanews  lang=en
+https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf  AllAfrica
+https://www.rfi.fr/fr/afrique/rss  RFI Afrique
+https://feeds.bbci.co.uk/afrique/rss.xml  BBC Afrique
+https://feeds.bbci.co.uk/swahili/rss.xml  BBC News Swahili
+https://feeds.bbci.co.uk/hausa/rss.xml  BBC News Hausa  country=NG
+https://feeds.bbci.co.uk/yoruba/rss.xml  BBC News Yorùbá  country=NG
+https://feeds.bbci.co.uk/igbo/rss.xml  BBC News Ìgbò  country=NG
+https://feeds.bbci.co.uk/pidgin/rss.xml  BBC News Pidgin  country=NG
+https://feeds.bbci.co.uk/somali/rss.xml  BBC Somali  country=SO
+https://feeds.bbci.co.uk/gahuza/rss.xml  BBC Gahuza  country=RW
+https://feeds.bbci.co.uk/afaanoromoo/rss.xml  BBC News Afaan Oromoo  country=ET
+https://feeds.bbci.co.uk/tigrinya/rss.xml  BBC ትግርኛ
+
+# Africa (countries)
+https://punchng.com/feed/  Punch  country=NG
+https://www.premiumtimesng.com/feed  Premium Times  country=NG
+https://www.myjoyonline.com/feed/  MyJoyOnline  country=GH
+https://www.standardmedia.co.ke/rss/headlines.php  The Standard (Kenya)  country=KE
+https://www.thecitizen.co.tz/rss.xml  The Citizen (Tanzania)  country=TZ
+https://www.dailymaverick.co.za/dmrss/  Daily Maverick  country=ZA
+https://www.newzimbabwe.com/feed/  NewZimbabwe  country=ZW
+https://www.lusakatimes.com/feed/  Lusaka Times  country=ZM
+https://www.nyasatimes.com/feed/  Nyasa Times  country=MW
+https://www.namibian.com.na/feed/  The Namibian  country=NA
+https://www.dakaractu.com/xml/syndication.rss  Dakaractu  country=SN
+
+# Israel (Hebrew)
+https://www.ynet.co.il/Integration/StoryRss2.xml  ynet  lang=he  country=IL
+https://www.maariv.co.il/Rss/RssChadashot  Maariv  lang=he  country=IL
+https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2  Globes  lang=he  country=IL
+
+# From Google News saved stories (2026-12): publishers of saved stories pnit lacked
+# News / politics / opinion
+https://www.politico.eu/feed/  POLITICO Europe
+https://newrepublic.com/rss.xml  The New Republic  country=US
+https://www.foreignaffairs.com/rss.xml  Foreign Affairs
+https://foreignpolicy.com/feed/  Foreign Policy
+https://thehill.com/feed/  The Hill  country=US
+https://www.economist.com/latest/rss.xml  The Economist
+https://www.telegraph.co.uk/rss.xml  The Telegraph  country=GB
+https://www.independent.co.uk/rss  The Independent  country=GB
+https://www.ft.com/rss/home/international  Financial Times
+https://feeds.content.dowjones.io/public/rss/RSSWorldNews  WSJ  country=US
+https://feeds.bloomberg.com/markets/news.rss  Bloomberg
+https://www.latimes.com/index.rss  Los Angeles Times  country=US
+https://www.bostonglobe.com/arc/outboundfeeds/rss/?outputType=xml  The Boston Globe  country=US
+https://www.sfgate.com/rss/feed/top-news-552.php  SFGATE  country=US
+https://feeds.nbcnews.com/nbcnews/public/news  NBC News  country=US
+https://www.cbsnews.com/latest/rss/main  CBS News  country=US
+https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114  CNBC  country=US
+https://news.yahoo.com/rss/  Yahoo News  country=US
+https://www.9news.com/feeds/syndication/rss/news  9NEWS  country=US
+https://www.motherjones.com/feed/  Mother Jones  country=US
+https://www.vox.com/rss/index.xml  Vox  country=US
+https://slate.com/feeds/all.rss  Slate  country=US
+https://www.upworthy.com/feed/  Upworthy
+https://www.themoscowtimes.com/rss/news  The Moscow Times  country=RU
+https://www.ynetnews.com/Integration/StoryRss3082.xml  Ynetnews  lang=en  country=IL
+https://www.middleeasteye.net/rss  Middle East Eye
+https://asiatimes.com/feed/  Asia Times
+https://economictimes.indiatimes.com/rssfeedsdefault.cms  The Economic Times  country=IN
+https://techpolicy.press/rss/feed.xml  Tech Policy Press
+
+# Business / economics
+https://fortune.com/feed/  Fortune  country=US
+https://www.forbes.com/innovation/feed/  Forbes (Innovation)  country=US
+https://www.thestreet.com/.rss/full/  TheStreet  country=US
+https://marginalrevolution.com/feed  Marginal Revolution
+https://www.visualcapitalist.com/feed/  Visual Capitalist
+
+# Science / health / psychology
+https://www.nature.com/nature.rss  Nature
+https://phys.org/rss-feed/  Phys.org
+https://medicalxpress.com/rss-feed/  Medical Xpress
+https://www.sciencealert.com/feed  ScienceAlert
+https://www.popularmechanics.com/rss/all.xml/  Popular Mechanics
+https://www.livescience.com/feeds.xml  Live Science
+https://newatlas.com/index.rss  New Atlas
+https://www.psypost.org/feed/  PsyPost
+https://bigthink.com/feed/  Big Think
+https://www.thebrighterside.news/feed/  The Brighter Side of News
+https://futurism.com/feed  Futurism
+https://www.futura-sciences.com/rss/actualites.xml  Futura  lang=fr  country=FR
+https://www.ecoportal.net/en/feed/  EcoPortal.net
+https://www.yourtango.com/rss.xml  YourTango
+
+# Tech / AI
+https://www.technologyreview.com/feed/  MIT Technology Review
+https://www.theverge.com/rss/index.xml  The Verge
+https://techcrunch.com/feed/  TechCrunch
+https://gizmodo.com/feed  Gizmodo
+https://www.zdnet.com/rss/all/  ZDNET
+https://www.404media.co/rss/  404 Media
+https://decrypt.co/feed  Decrypt
+https://hackernoon.com/feed  HackerNoon
+https://levelup.gitconnected.com/feed  Level Up Coding
+https://www.hackster.io/news.atom  Hackster.io
+https://boingboing.net/feed  Boing Boing
+https://www.howtogeek.com/feed/  How-To Geek
+https://www.xda-developers.com/feed/  XDA
+https://www.makeuseof.com/feed/  MakeUseOf
+https://www.androidpolice.com/feed/  Android Police
+https://www.androidcentral.com/feeds.xml  Android Central
+https://www.tomshardware.com/feeds.xml  Tom's Hardware
+https://www.tomsguide.com/feeds.xml  Tom's Guide
+https://www.bgr.com/feed/  BGR
+https://wccftech.com/feed/  Wccftech
+https://petapixel.com/feed/  PetaPixel
+https://www.creativebloq.com/feeds.xml  Creative Bloq
+
+# Culture / entertainment / books
+https://lithub.com/feed/  Literary Hub
+https://hyperallergic.com/latest/rss/  Hyperallergic
+https://www.rollingstone.com/feed/  Rolling Stone
+https://loudwire.com/feed/  Loudwire
+https://www.indiewire.com/feed/  IndieWire
+https://www.polygon.com/feed/  Polygon
+https://www.slashfilm.com/feed/  SlashFilm
+https://screenrant.com/feed/  ScreenRant
+https://collider.com/feed/  Collider
+https://comicbook.com/feed/  ComicBook.com
+https://www.cbr.com/feed/  Comic Book Resources
+https://movieweb.com/feed/  MovieWeb
+https://www.tvline.com/feed/  TVLine
+https://www.giantfreakinrobot.com/feed  Giant Freakin Robot
+https://www.avpgalaxy.net/feed/  Alien vs. Predator Galaxy
+https://www.grunge.com/feed/  Grunge
+https://www.boredpanda.com/feed/  Bored Panda
+
+# Food
+https://www.chowhound.com/feed/  Chowhound
+https://www.tastingtable.com/feed/  Tasting Table

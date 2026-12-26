@@ -1,0 +1,37 @@
+[project]
+name = "pnit-translator"
+version = "0.1.0"
+description = "Translates the pnit stories readers asked for (the translation queue) with Argos Translate"
+requires-python = ">=3.9"
+# torch comes in through Argos (stanza); listed so the CPU-only build is used on Linux (no CUDA libraries).
+dependencies = [
+    "argostranslate>=1.11",
+    "langcodes[data]>=3.5.1",
+    "torch",
+    "pnit-entities",  # a translation's entities, found as it's kept (../entities)
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+# On a machine with an NVIDIA GPU: cuBLAS, which CTranslate2 needs to translate on it (./pnit translate adds this
+# extra where nvidia-smi works). Linux only: there are no macOS builds.
+gpu = ["nvidia-cublas-cu12; sys_platform == 'linux'"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+pnit-entities = { path = "../entities", editable = true }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[project.scripts]
+translator = "translator.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["translator"]

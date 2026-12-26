@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snooooze Preferences</title>
+<link rel="stylesheet" href="/ui/common.css">
+<link rel="icon" href="/ui/favicon.png">
+<link rel="apple-touch-icon" href="/ui/apple-touch-icon.png">
+</head>
+<body>
+<header>
+</header>
+<main class="prefs centered">
+  <nav class="tabs subtabs">
+    <a href="#rules">Moods</a><a href="#feeds">Personal Sources</a><a href="#features">Optional Features</a>
+  </nav>
+  <section id="panel-rules">
+    <p class="stat">A <b>Mood</b> is just a saved <b>Search</b>. Pages start with your default Mood.</p>
+    <p class="stat">A Search is a list of Clauses. <b>Clauses</b> are ORs: they match any of the clause's
+      items. If there is more than one clause, then ALL of the clauses must hold (in other words,
+      the search is an AND of its clauses).</p>
+    <div id="mood-editor"></div>
+    <h3>Watching</h3>
+    <p class="stat">New stories in a watched mood are announced at the top of the page. Watch a mood with the 👁 next to it in the filter panel.</p>
+    <div id="watch-list" class="picker-list"></div>
+  </section>
+  <section id="panel-feeds" hidden>
+    <p class="stat" id="guest-no-feeds" hidden>Personal Sources aren't available to guests.</p>
+    <div id="personal-feeds">
+    <p class="stat">Feeds only you see. Each fetch reads them with the others; their stories then show under any search that reaches their source.</p>
+    <form id="feed-form" class="feed-form">
+      <input name="url" type="url" required placeholder="Feed URL" aria-label="Feed URL">
+      <input name="name" placeholder="Name (optional)" aria-label="Name">
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <div id="feed-list" class="picker-list"></div>
+    <h3 class="feeds-heading">Other sources</h3>
+    <p class="stat">Sources set up for you. Like your feeds, only you see them.</p>
+    <div id="api-list" class="picker-list"></div>
+    </div>
+    <h3 class="feeds-heading">Subscriptions</h3>
+    <p class="stat">Sources that usually have a paywall (label <b>paywall</b>). Tick those you subscribe to: for you,
+      their stories also carry the label <b>i-paid</b>, to use in a search or a mood.</p>
+    <div id="paid-list" class="picker-list"></div>
+  </section>
+  <section id="panel-features" hidden>
+    <p class="stat">Optional features, each on or off for you. Clusters and Entities start on;
+      the others start off. Each says what it does.</p>
+    <div id="features-list" class="features-list"></div>
+  </section>
+  <p id="saved" class="stat"></p>
+</main>
+<script type="module" src="/ui/dist/preferences.js"></script>
+</body>
+</html>

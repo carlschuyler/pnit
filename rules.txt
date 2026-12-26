@@ -1,0 +1,38 @@
+# Public moods: the same for everyone. Preferences lists them under "Everyone's moods"; a user can
+# use one as it is, or copy it to make one of their own.
+#
+# This file only seeds a new database (migration 039, pnit_public_moods): after that, admins edit
+# the public moods on the Admin page, and changes here are not read.
+#
+# `mood NAME` starts one. Each indented line under it is a clause, and a story is let in when every
+# clause holds; a clause holds when any of its values (`|` between them) does:
+#   language CODE | …     stories from sources declaring that language (e.g. fr)
+#   source NAME | …       stories from those sources, as Preferences shows them
+#   label LABEL | …       stories with that label: their feed's (label= in feeds.txt) or a classifier's
+#   text WORD | …         stories with the word or phrase (title, body, or an entity's name), or a label pill (label:X)
+#   mood NAME | …         stories any of those moods lets in
+#   entity QID | …        stories enrich found any of those Wikidata entities in (e.g. Q90)
+# `not` in front negates a clause; quote a value containing | or " ("A | B"). An indented
+# `features F …` line turns features on (see FEATURES). Lines starting with # are ignored.
+
+mood Tech
+  label tech
+
+mood Science
+  label science
+
+mood News
+  label news
+
+mood Sports
+  label sports
+
+mood Travel
+  label travel
+
+mood Foreign Language News
+  not language en
+  label news
+
+mood Food
+  label food

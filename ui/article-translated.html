@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translated</title>
+<link rel="icon" href="/ui/favicon.png">
+<link rel="apple-touch-icon" href="/ui/apple-touch-icon.png">
+<style>
+  body { max-width: 42em; margin: 2em auto; padding: 0 1em; font: 16px/1.6 Georgia, serif; }
+  .from, .note, .controls { color: #777; font: 13px system-ui, sans-serif; }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  a { color: inherit; }
+  mark.hit { background: #ffe066; } mark.other { background: #ddd; } a.entity { text-decoration: none; }
+  .other-versions { color: #777; font: 13px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<p class="other-versions" id="versions"></p>
+<p class="controls"><label>Translate into <select id="to" aria-label="Translate into"></select></label>
+  <button id="translate" type="button" hidden>Translate</button> <span id="status"></span></p>
+<article id="article">
+  <h1 id="title"></h1>
+  <p class="from" id="from"></p>
+  <p class="note" id="state"></p>
+  <div id="paragraphs"></div>
+</article>
+<script type="module" src="/ui/dist/article-translated.js"></script>
+</body>
+</html>

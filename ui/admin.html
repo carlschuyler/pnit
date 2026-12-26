@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snooooze Admin</title>
+<link rel="stylesheet" href="/ui/common.css">
+<link rel="icon" href="/ui/favicon.png">
+<link rel="apple-touch-icon" href="/ui/apple-touch-icon.png">
+</head>
+<body class="about">
+<header>
+</header>
+<main class="prefs centered">
+  <nav class="tabs subtabs">
+    <a href="#users">Users</a><a href="#guests">Guest sign-ins</a><a href="#moods">Public moods</a><a href="#fetch">Fetch</a><a href="#stats">Data stats</a>
+  </nav>
+  <section id="panel-users">
+  <p class="stat" id="users-error" hidden></p>
+  <div class="table-wrap"><table class="stats" id="users"></table></div>
+  </section>
+  <section id="panel-guests" hidden>
+  <p class="stat">Who signed in as Guest, by the name they gave, newest first, with the account made for them (deleted after a day).</p>
+  <p class="stat error" id="guests-error" hidden></p>
+  <div class="table-wrap"><table class="stats" id="guests"></table></div>
+  </section>
+  <section id="panel-moods" hidden>
+  <p class="stat">The public moods: the same for everyone. Preferences lists them for every user, to use or copy.</p>
+  <p class="stat error" id="moods-error" hidden></p>
+  <div id="mood-editor"></div>
+  </section>
+  <section id="panel-fetch" hidden>
+  <p class="stat">Fetch every feed now, or only the ones you choose. While a fetch runs, a progress bar shows below
+  the button: click it to see how each feed is doing. You can ask for another fetch meanwhile; it starts when this
+  one is done.</p>
+  <div id="fetch-control" class="fetch"><div id="fetch-feeds"></div><button type="button" class="btn" id="fetch-now">Fetch every feed now</button></div>
+  <p class="stat error" id="fetch-error" hidden></p>
+  </section>
+  <section id="panel-stats" hidden>
+  <p class="stat loading" id="loading" hidden>Counting every table…</p>
+  <div id="results" hidden>
+  <div class="table-wrap"><table class="stats" id="totals"></table></div>
+  <details class="section" open>
+    <summary><h3>Largest tables</h3></summary>
+    <p class="stat">Approximate data, excluding indexes and storage overhead.</p>
+    <div class="table-wrap"><table class="stats" id="tables"></table></div>
+  </details>
+  <details class="section" open>
+    <summary><h3>By month published</h3></summary>
+    <p class="stat">Sizes are the text's bytes, before the database compresses it. Cumulative: this month and every older one, what pruning from here back frees.</p>
+    <div class="table-wrap"><table class="stats" id="months"></table></div>
+  </details>
+  <details class="section" open>
+    <summary><h3>Words too long to search</h3></summary>
+    <p class="stat" id="long-words-note">Runs of over 2,047 characters without a space in a story's title or body: search skips them, and they're usually data rather than text. The longest first.</p>
+    <div class="table-wrap"><table class="stats" id="long-words"></table></div>
+  </details>
+  </div>
+  </section>
+</main>
+<footer class="page-footer">
+  <span></span>
+  <span>Copyright © 2026 Carlton Schuyler</span>
+  <span></span>
+</footer>
+<script type="module" src="/ui/dist/admin.js"></script>
+</body>
+</html>

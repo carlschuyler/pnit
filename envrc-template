@@ -1,0 +1,44 @@
+# Copy to .envrc (git-ignored) and fill in: cp envrc-template .envrc && chmod 600 .envrc
+# direnv loads .envrc (run `direnv allow` once); without direnv: source .envrc
+# Every variable is optional. `./pnit --man` describes each one.
+
+# API connectors; a connector with no key is skipped.
+export GUARDIAN_API_KEY=           # https://open-platform.theguardian.com/access/
+export NYT_API_KEY=                # https://developer.nytimes.com/get-started
+# export NYT_SEARCH_QUERY="artificial intelligence"
+export APIFY_API_TOKEN=            # https://console.apify.com/settings/integrations (Reuters, AP News, Wired, Times of India)
+# export APIFY_NEWS_QUERY="news"
+
+# Databases. Both unset, local runs use the SQLite file pnit.db.
+# The app's database: setting it points every ./pnit command (serve, prune, ...) at that Postgres. Don't keep
+# production's here; give it only to the command that needs it, e.g.
+#   PNIT_APP_DATABASE_URL=postgresql://... ./copy-local-to-prod.sh
+# export PNIT_APP_DATABASE_URL=     # postgresql://user:pass@host:5432/db?sslmode=require
+# The fetch database (fetch, enrich, and copy-local-to-prod.sh's source); unset: the app's.
+# export PNIT_FETCH_DATABASE_URL=
+
+# Web server (serve): public URL, and SMTP to turn on self-registration.
+# export PNIT_BASE_URL=https://pnit.example.com
+# export PNIT_LOG_LEVEL=INFO          # DEBUG logs every request
+# export PNIT_CLUSTER_WORDS_PERCENT=10 # share of each story's words clustering keeps
+# export SMTP_HOST=
+# export SMTP_PORT=587
+# export SMTP_USER=
+# export SMTP_PASSWORD=
+# export SMTP_FROM=
+# export PNIT_GUEST_KEY=             # secret signing guest links (shared with the linking site); unset: no guest access
+# export PNIT_GUEST_RETURN_URL=      # a refused guest link's page links back here
+
+# The site owner's account, for migrations 006 (the API sources are theirs) and 019 (everyone
+# starts from their My Sources); only a new database runs them. Unset: neither step applies.
+# export PNIT_OWNER_EMAIL=
+
+# deploy/image.sh: the image repository (required), and overrides (defaults shown).
+export PNIT_REGISTRY=               # e.g. your-dockerhub-user/pnit
+# export PNIT_VERSION=               # default: deploy time and commit, YYYY-MM-DD_hh.mm.ss_<short sha> (UTC)
+# export PNIT_ARCHITECTURE=linux/amd64
+
+# deploy/warm-up.sh: the public URL, and a user to sign in as.
+# export WARM_URL=https://pnit.example.com
+# export WARM_USER=
+# export WARM_PASS=

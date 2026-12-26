@@ -1,0 +1,23 @@
+.git
+.gitignore
+.venv
+.ruff_cache
+.claude
+**/__pycache__
+**/*.pyc
+pnit.db
+tests
+.DS_Store
+*.md
+enricher/names.db*
+enricher/names/
+enricher/.venv
+enricher/dumps/
+enricher/reports/
+node_modules
+ui/src
+ui/dist
+translator/.venv
+# Secrets (and the worker scripts beside one): no image needs them; kept out of the build context
+.envrc
+worker-task-scripts/

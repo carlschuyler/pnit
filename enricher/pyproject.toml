@@ -1,0 +1,27 @@
+[project]
+name = "pnit-enricher"
+version = "0.1.0"
+description = "Finds the entities in pnit stories and links them to Wikidata, from a local names table"
+requires-python = ">=3.9"
+dependencies = [
+    "pnit-entities",  # spaCy, its models, and finding and resolving names (../entities)
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+# GLiNER, for enrich (ENRICH_VERSION 4: spaCy's NER and GLiNER together, on a GPU); ./pnit enrich adds it where
+# nvidia-smi works.
+gliner = ["pnit-entities[gliner]"]
+
+[tool.uv.sources]
+pnit-entities = { path = "../entities", editable = true }
+
+[project.scripts]
+enricher = "enricher.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["enricher"]

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snooooze</title>
+<link rel="stylesheet" href="/ui/common.css">
+<link rel="icon" href="/ui/favicon.png">
+<link rel="apple-touch-icon" href="/ui/apple-touch-icon.png">
+</head>
+<body class="starting">
+<header>
+  <div class="filters" id="filters">
+    <button type="button" class="isb-quick" id="isb-quick" title="Interactive search: Riff on these stories' entities, sources and languages" aria-label="Interactive search">↙</button>
+    <span class="search-field">
+      <svg class="search-glass" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div id="search" class="search-box" contenteditable="true" role="searchbox" aria-multiline="false" spellcheck="false" data-placeholder="Search stories" aria-label="Search stories"></div>
+      <button class="search-clear" id="search-clear" type="button" title="Clear search" aria-label="Clear search">×</button>
+    </span>
+    <button class="btn filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="filter-panel" id="filter-panel">
+      <button type="button" class="isb-open" id="isb-open" title="Interactive search: Riff on these stories' entities, sources and languages" aria-label="Interactive search">↙</button>
+      <div class="field unlabeled mood-field"><div id="mood"></div></div>
+      <div class="options">
+        <div class="field">
+          <select id="sort" aria-label="Sort">
+            <option value="relevance" data-feature="full-text">Most relevant first</option>
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="alike" hidden>Most alike first</option>
+          </select>
+        </div>
+        <div class="field" id="shown-field">
+          <select id="shown" aria-label="Show">
+            <option value="50">50 stories</option>
+            <option value="100">100 stories</option>
+            <option value="200" selected>200 stories</option>
+            <option value="500">500 stories</option>
+          </select>
+        </div>
+        <div class="field" id="liked-field">
+          <button class="btn toggle" id="liked" type="button" aria-pressed="false"><span class="switch" aria-hidden="true"></span>Only Liked</button>
+        </div>
+        <div class="field" id="outliers-field">
+          <span class="outliers">
+            <button class="btn toggle" id="outliers" type="button" aria-pressed="false"
+                    title="Only stories not in a colored cluster on the Clusters page (same search and number of stories)"><span class="switch" aria-hidden="true"></span>Only Outliers</button>
+            <select id="minsize" aria-label="Minimum cluster size">
+              <option value="2">Clusters of 2+</option>
+              <option value="3" selected>Clusters of 3+</option>
+              <option value="5">Clusters of 5+</option>
+            </select>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span id="count" class="stat"></span>
+</header>
+<div class="isb-layout">
+<aside id="filter-tray" class="filter-tray" aria-label="Interactive search" hidden>
+  <div class="tray-head">
+    <nav class="tray-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="entity" aria-pressed="true">Entities</button>
+      <button type="button" role="tab" data-tab="source" aria-pressed="false">Sources and Languages</button>
+    </nav>
+    <button type="button" class="tray-close arrow" id="tray-keep" title="Keep these in the search" aria-label="Keep these in the search">↗</button>
+    <button type="button" class="tray-close" id="tray-close" title="Close, without these" aria-label="Close, without these">×</button>
+  </div>
+  <div class="tray-options">
+    <select id="tray-sort" aria-label="Sort">
+      <option value="popular" selected>Popular First</option>
+      <option value="alpha">A-Z</option>
+    </select>
+    <button type="button" class="tray-group" id="tray-group" aria-pressed="true" title="Sources grouped by their language">By language</button>
+  </div>
+  <div class="tray-pane" data-pane="entity"><div data-picker="entity"></div></div>
+  <div class="tray-pane" data-pane="source" hidden>
+    <div class="tray-modes" data-modes="source">
+      <button type="button" data-mode="narrow" aria-pressed="true" title="Only stories from these, of those shown">Narrow</button>
+      <button type="button" data-mode="broaden" aria-pressed="false" title="Let in stories from these too">Broaden</button>
+    </div>
+    <div data-picker="source"></div>
+  </div>
+</aside>
+<main id="tiles"></main>
+</div>
+<script type="module" src="/ui/dist/index.js"></script>
+</body>
+</html>
